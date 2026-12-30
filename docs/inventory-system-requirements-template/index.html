@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小店想做进销存系统：一份能直接照抄的需求范文 - Prompt2App</title>
+<meta name="description" content="商品、采购、销售、库存、角色和报表，每块该写什么。附部署方法和上线前要试的五件事。">
+<link rel="canonical" href="https://prompt2app.github.io/inventory-system-requirements-template/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prompt2App 资讯">
+<meta property="og:title" content="小店想做进销存系统：一份能直接照抄的需求范文 - Prompt2App">
+<meta property="og:description" content="商品、采购、销售、库存、角色和报表，每块该写什么。附部署方法和上线前要试的五件事。">
+<meta property="og:url" content="https://prompt2app.github.io/inventory-system-requirements-template/">
+<meta property="og:image" content="https://prompt2app.github.io/img/card-hecang.webp">
+<link rel="icon" href="/img/favicon.png">
+<link rel="alternate" type="application/rss+xml" title="Prompt2App 资讯" href="/feed.xml">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"小店想做进销存系统：一份能直接照抄的需求范文","description":"商品、采购、销售、库存、角色和报表，每块该写什么。附部署方法和上线前要试的五件事。","image":"https://prompt2app.github.io/img/card-hecang.webp","datePublished":"2026-12-30","dateModified":"2026-12-30","inLanguage":"zh-CN","mainEntityOfPage":"https://prompt2app.github.io/inventory-system-requirements-template/","author":{"@type":"Organization","name":"Prompt2App","url":"https://prompt2app.cn/"},"publisher":{"@type":"Organization","name":"Prompt2App","url":"https://prompt2app.cn/","logo":{"@type":"ImageObject","url":"https://prompt2app.github.io/img/favicon.png"}}}</script>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="/"><img src="/img/favicon.png" alt="" width="28" height="28">Prompt2App 资讯</a><nav><a href="/">全部</a><a href="/case/">案例</a><a href="/guide/" class="on">教程</a><a href="/opensource/">开源软件</a></nav><a class="btn" href="https://prompt2app.cn/">去官网<span> prompt2app.cn</span></a></div></header>
+<article class="art"><h1>小店想做进销存系统：一份能直接照抄的需求范文</h1><div class="m">教程，2026-12-30</div><p>用表格管库存，东西一多就容易乱：卖了忘记减、谁改的不知道、月底对不上。进销存系统能解决这些，前提是把自己店里的规矩说清楚。下面是一份可以照抄的需求。</p>
+<h2>需求范文</h2><div class="q"><p>做一个进销存系统，给一家 8 个人的五金店用。</p><p><b>商品</b>：编号、名称、规格、单位、进价、售价、安全库存。能按名称和编号搜索。</p><p><b>采购</b>：选供应商和商品，填数量和进价。仓管点「入库」后才加库存。</p><p><b>销售</b>：选客户和商品，填数量，自动算总价。库存不够时不能提交。能退货，退货后库存加回来。</p><p><b>库存</b>：显示当前数量，低于安全库存标红。每次增减都有记录：谁、什么时候、因为哪张单。</p><p><b>报表</b>：按月看销售额、成本和毛利，卖得最好的 10 个商品。能导出 Excel。</p><p><b>角色</b>：老板看全部；仓管只能管商品、采购和库存，看不到利润；销售只能开销售单，看不到进价。</p></div>
+<h2>最容易漏写的四句话</h2><ol><li><b>什么时候算入库</b>。下采购单时，还是货到了点确认时？不写清楚，库存就会不准。</li><li><b>库存不够怎么办</b>。禁止开单，还是允许先卖后补？</li><li><b>谁不能看什么</b>。进价和利润通常不想让所有人看到。</li><li><b>开错单怎么改</b>。直接删除会让账对不上，建议写「不能删除，只能作废，并留下记录」。</li></ol>
+<figure><img src="/img/card-hecang.webp" alt="用 Prompt2App 生成的一个进销存系统：经营总览" loading="lazy"><figcaption>用 Prompt2App 生成的一个进销存系统：经营总览</figcaption></figure>
+
+<h2>生成和部署</h2><p>在 <a href="https://prompt2app.cn/">Prompt2App</a> 里选「业务系统」，把需求贴进去。做好后会得到网页前端、Node.js 后端、MySQL 建表脚本和 Docker 部署文件。可以先用演示数据在线试用，满意了再放到自己的服务器上，运行：</p><div class="q">docker compose up -d</div><p>如果公司已经在用 JeecgBoot 或 Spring Boot，在需求里写明即可。</p>
+<h2>正式用之前，试这五件事</h2><ol><li>采购 10 件、入库、卖 3 件、退 1 件，库存应该是 8。</li><li>卖得比库存多，看会不会被拦住。</li><li>用销售账号登录，确认真的看不到进价。</li><li>导出一个月的报表，手工核对几笔。</li><li>备份一次数据库，再试着恢复。</li></ol>
+<p>演示账号的密码一定要改掉。建议先和原来的表格同时用两周，数字对得上再完全切换。</p>
+<h2>费用</h2><p>新用户的免费次数可以用来试。用完后，新建一个大概 ¥9.9–39，修改按实际用量计费，失败不扣费。服务器要自己准备，费用另算。</p><div class="end"><span>需求范文是为本文写的示例，请按自己店里的实际情况修改。</span><a class="btn" href="https://prompt2app.cn/ai-business-system/">做一个进销存系统</a></div></article>
+<footer><a href="https://prompt2app.cn/">Prompt2App 官网</a><a href="https://prompt2app.cn/cases/">案例</a><a href="https://prompt2app.cn/tutorials/">视频教程</a><a href="https://github.com/prompt2app">GitHub</a><a href="/feed.xml">RSS</a></footer>
+</body>
+</html>

@@ -11,3 +11,4 @@ h1{font-size:32px;line-height:1.35;margin:44px 0 8px}.sub{color:#6B717C;margin-b
 .logo{white-space:nowrap}.art h1{margin-top:0}.art ul,.art ol{padding-left:22px;margin:10px 0}.art li{margin:5px 0}.art figure{margin:14px 0}.art figure img{margin:0}.art figcaption{color:#6B717C;font-size:13px;margin-top:6px}
 footer{color:#6B717C;font-size:14px;padding:0 0 40px;text-align:center}footer a{margin:0 8px}.it:hover h2{color:#2747F5}a:focus-visible{outline:2px solid #2747F5;outline-offset:2px;border-radius:6px}
 @media(max-width:640px){header .btn span{display:none}header .w{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:10px;gap:8px 16px}nav{display:flex;order:3;flex-basis:100%;gap:20px}}
+.art table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0}.art th,.art td{border:1px solid #E6E8EC;padding:9px 12px;text-align:left;vertical-align:top}.art th{background:#F5F6F8}.tb{overflow-x:auto}.tb table{min-width:560px}
