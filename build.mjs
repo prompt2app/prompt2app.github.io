@@ -1,7 +1,7 @@
 // 生成 docs/（GitHub Pages 直接发布这个目录）。加文章：在 posts/ 放一个 .mjs，然后运行 node build.mjs。
 import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 const SITE = "https://prompt2app.github.io", CN = "https://prompt2app.cn";
-const GOOGLE = ""; // Search Console 的验证标记，不要删
+const GOOGLE = "W3INZsBD55RJv1gZVE4FTwDIX4RVGmTihpIWwXg6KD0"; // Search Console 的验证标记，不要删
 const CATS = { case: "案例", guide: "教程", opensource: "开源软件" };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const posts = (await Promise.all(readdirSync("posts").filter((f) => f.endsWith(".mjs")).map(async (f) => ({ slug: f.slice(0, -4), ...(await import(`./posts/${f}`)).default }))))
