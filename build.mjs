@@ -2,6 +2,7 @@
 import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 const SITE = "https://prompt2app.github.io", CN = "https://prompt2app.cn";
 const GOOGLE = "W3INZsBD55RJv1gZVE4FTwDIX4RVGmTihpIWwXg6KD0"; // Search Console 的验证标记，不要删
+const BING = "0E467D5438F2F8B9B086B3A1BA8CB274"; // 必应站长后台的验证标记，不要删
 const CATS = { case: "案例", guide: "教程", opensource: "开源软件" };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const posts = (await Promise.all(readdirSync("posts").filter((f) => f.endsWith(".mjs")).map(async (f) => ({ slug: f.slice(0, -4), ...(await import(`./posts/${f}`)).default }))))
@@ -13,7 +14,7 @@ const page = ({ title, desc, path, body, cat = "", image = "/img/og.png", ld, no
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-${noindex ? '<meta name="robots" content="noindex,follow">\n' : ""}${GOOGLE && path === "/" ? `<meta name="google-site-verification" content="${GOOGLE}">\n` : ""}<link rel="canonical" href="${SITE}${path}">
+${noindex ? '<meta name="robots" content="noindex,follow">\n' : ""}${GOOGLE && path === "/" ? `<meta name="google-site-verification" content="${GOOGLE}">\n<meta name="msvalidate.01" content="${BING}">\n` : ""}<link rel="canonical" href="${SITE}${path}">
 <meta property="og:type" content="${ld ? "article" : "website"}">
 <meta property="og:site_name" content="Prompt2App 资讯">
 <meta property="og:title" content="${esc(title)}">
