@@ -3,7 +3,7 @@ export default {
  "order": 2,
  "date": "2026-12-30",
  "image": "/img/card-xiaozhangben.webp",
- "title": "不会编程，怎么做一个自己的安卓 App：从一句话到装进手机",
+ "title": "不会编程，用 Prompt2App 做一个自己的安卓 App：从一句话到装进手机",
  "desc": "需求怎么写、APK 怎么装、哪些事做不到，一次说清。",
  "note": "配图「小账本」是社区公开的作品，用 Prompt2App 生成。",
  "cta": [

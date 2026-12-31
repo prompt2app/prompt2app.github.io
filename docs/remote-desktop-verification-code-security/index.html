@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>远程桌面的验证码，服务器能看到吗？讲讲 SPAKE2 和指纹绑定 - Prompt2App</title>
+<title>PPDesk 的验证码，服务器能看到吗？讲讲远程桌面里的 SPAKE2 和指纹绑定 - Prompt2App</title>
 <meta name="description" content="8 位验证码为什么不能直接发，也不能只发哈希；怎样让服务器被攻破后也猜不出验证码、换不掉连接。">
 <link rel="canonical" href="https://prompt2app.github.io/remote-desktop-verification-code-security/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Prompt2App 资讯">
-<meta property="og:title" content="远程桌面的验证码，服务器能看到吗？讲讲 SPAKE2 和指纹绑定 - Prompt2App">
+<meta property="og:title" content="PPDesk 的验证码，服务器能看到吗？讲讲远程桌面里的 SPAKE2 和指纹绑定 - Prompt2App">
 <meta property="og:description" content="8 位验证码为什么不能直接发，也不能只发哈希；怎样让服务器被攻破后也猜不出验证码、换不掉连接。">
 <meta property="og:url" content="https://prompt2app.github.io/remote-desktop-verification-code-security/">
 <meta property="og:image" content="https://prompt2app.github.io/img/ppdesk-auth.webp">
 <link rel="icon" href="/img/favicon.png">
 <link rel="alternate" type="application/rss+xml" title="Prompt2App 资讯" href="/feed.xml">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"远程桌面的验证码，服务器能看到吗？讲讲 SPAKE2 和指纹绑定","description":"8 位验证码为什么不能直接发，也不能只发哈希；怎样让服务器被攻破后也猜不出验证码、换不掉连接。","image":"https://prompt2app.github.io/img/ppdesk-auth.webp","datePublished":"2026-12-30","dateModified":"2026-12-30","inLanguage":"zh-CN","mainEntityOfPage":"https://prompt2app.github.io/remote-desktop-verification-code-security/","author":{"@type":"Organization","name":"Prompt2App","url":"https://prompt2app.cn/"},"publisher":{"@type":"Organization","name":"Prompt2App","url":"https://prompt2app.cn/","logo":{"@type":"ImageObject","url":"https://prompt2app.github.io/img/favicon.png"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"PPDesk 的验证码，服务器能看到吗？讲讲远程桌面里的 SPAKE2 和指纹绑定","description":"8 位验证码为什么不能直接发，也不能只发哈希；怎样让服务器被攻破后也猜不出验证码、换不掉连接。","image":"https://prompt2app.github.io/img/ppdesk-auth.webp","datePublished":"2026-12-30","dateModified":"2026-12-30","inLanguage":"zh-CN","mainEntityOfPage":"https://prompt2app.github.io/remote-desktop-verification-code-security/","author":{"@type":"Organization","name":"Prompt2App","url":"https://prompt2app.cn/"},"publisher":{"@type":"Organization","name":"Prompt2App","url":"https://prompt2app.cn/","logo":{"@type":"ImageObject","url":"https://prompt2app.github.io/img/favicon.png"}}}</script>
 </head>
 <body>
 <header><div class="w"><a class="logo" href="/"><img src="/img/favicon.png" alt="" width="28" height="28">Prompt2App 资讯</a><nav><a href="/">全部</a><a href="/case/">案例</a><a href="/guide/">教程</a><a href="/opensource/" class="on">开源软件</a></nav><a class="btn" href="https://prompt2app.cn/">去官网<span> prompt2app.cn</span></a></div></header>
-<article class="art"><h1>远程桌面的验证码，服务器能看到吗？讲讲 SPAKE2 和指纹绑定</h1><div class="m">开源软件，2026-12-30</div><p>用远程桌面时，你把设备 ID 和验证码告诉对方，对方就能操作你的电脑。两台电脑要靠服务器牵线，那服务器会不会知道验证码？如果它被攻破，攻击者能不能连进来？</p><p>我们做开源远程桌面 <a href="https://github.com/prompt2app/ppdesk">PPDesk（PP远程）</a> 时要回答这个问题。下面是具体做法。</p>
+<article class="art"><h1>PPDesk 的验证码，服务器能看到吗？讲讲远程桌面里的 SPAKE2 和指纹绑定</h1><div class="m">开源软件，2026-12-30</div><p>用远程桌面时，你把设备 ID 和验证码告诉对方，对方就能操作你的电脑。两台电脑要靠服务器牵线，那服务器会不会知道验证码？如果它被攻破，攻击者能不能连进来？</p><p>我们做开源远程桌面 <a href="https://github.com/prompt2app/ppdesk">PPDesk（PP远程）</a> 时要回答这个问题。下面是具体做法。</p>
 <h2>为什么发哈希也不行</h2><p>直接发验证码，服务器当然看得到。改成发哈希，看起来安全，其实不够：验证码只有 8 位，攻击者拿到哈希后，可以在自己的机器上把所有组合算一遍，逐个比对。这叫离线穷举，不受「最多试几次」的限制。加随机盐也没用，因为盐同样要经过服务器。</p>
 <h2>SPAKE2：双方证明自己知道，但不透露</h2><p>SPAKE2 是一种口令认证密钥交换。简化后是这样，<code>w</code> 由验证码算出，<code>M</code>、<code>N</code> 是公开的固定值：</p><pre>被控端发送  Y = g^y · N^w
 控制端发送  X = g^x · M^w
