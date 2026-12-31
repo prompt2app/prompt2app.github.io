@@ -12,3 +12,4 @@ h1{font-size:32px;line-height:1.35;margin:44px 0 8px}.sub{color:#6B717C;margin-b
 footer{color:#6B717C;font-size:14px;padding:0 0 40px;text-align:center}footer a{margin:0 8px}.it:hover h2{color:#2747F5}a:focus-visible{outline:2px solid #2747F5;outline-offset:2px;border-radius:6px}
 @media(max-width:640px){header .btn span{display:none}header .w{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:10px;gap:8px 16px}nav{display:flex;order:3;flex-basis:100%;gap:20px}}
 .art table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0}.art th,.art td{border:1px solid #E6E8EC;padding:9px 12px;text-align:left;vertical-align:top}.art th{background:#F5F6F8}.tb{overflow-x:auto}.tb table{min-width:560px}
+.art pre{background:#f3f5f9;border-radius:10px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,Menlo,Consolas,monospace}.art code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
